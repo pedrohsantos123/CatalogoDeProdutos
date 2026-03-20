@@ -1,17 +1,21 @@
-interface ProductDetailsProps{
-    params: {id: string};
+import Link from "next/link";
+
+interface ProductDetailsProps {
+  params: Promise<{ id: string }>;
 }
 
-export default function ProductDetailsProps( {params} : ProductDetailsProps){
-    return(
-        <div>
-            <h2>Detalhes do Produto</h2>
+export default async function ProductDetails({ params }: ProductDetailsProps) {
+  const { id } = await params;
 
-            <div>
-                <p>Exibindo informacoes do ID.</p>
+  return (
+    <div>
+      <h1>Detalhes do Produto</h1>
 
-                <code>{params.id}</code>
-            </div>
-        </div>
-    );
+      <p>ID do produto: {id}</p>
+
+      <Link href="/products">
+        Voltar para produtos
+      </Link>
+    </div>
+  );
 }
